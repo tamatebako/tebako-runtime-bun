@@ -652,14 +652,17 @@ jobs:
             # verbatim. apk provides the leg's tools: bash (tools/build),
             # curl + ca-certificates (the fetches), libarchive-tools
             # ($TAR = bsdtar — GNU tar cannot read the upstream zips),
-            # libstdc++ (bun's second DT_NEEDED).
+            # libstdc++ + libgcc (bun's musl DT_NEEDED set — and the
+            # SOURCE of the C++ runtime closure tools/build stages into
+            # the image, so the pair answers on a library-free musl
+            # host — tebako#1169), patchelf (the closure's rpaths).
             docker run --rm \
               -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" \
               -e TRIPLET -e ASSET_PLATFORM -e EXE_SUFFIX -e TAR -e TFS_CLI -e FLAVOR \
               -e WRAPPER_BIN -e PRELOAD_SHIM -e GITHUB_REF_NAME \
               -e TEBAKO_RELEASE_SIGNING_ENABLED -e TEBAKO_RELEASE_SIGNING_KEYID \
               "$CONTAINER" sh -ec \
-              'apk --no-cache add bash curl ca-certificates libarchive-tools libstdc++ > /dev/null && exec bash tools/build'
+              'apk --no-cache add bash curl ca-certificates libarchive-tools libstdc++ libgcc patchelf > /dev/null && exec bash tools/build'
           else
             case "${{ matrix.platform.triplet }}" in
               # The msys2 root derives from $RUNNER_TEMP, never the pin's
