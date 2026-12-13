@@ -31,6 +31,14 @@ interpreter: "@@INTERPRETER@@"
 # the file in the same pass). The windows image omits the key: no
 # preload mechanism there, exec-cache is the default.
 @@PRELOAD_SHIM_DECL@@
+# spec 29 §3.1 (tebako#1243): bun opens its entry through a raw inline
+# openat(2) — no libc symbol traverses, so the preload tier (the POSIX
+# default) can never serve the VFS spelling: `error: Module not found
+# "/app/cli.ts"` on every POSIX leg of a line after v2.8.47, glibc and
+# musl alike (the older lines passed only because the wrapper bridged
+# every entry unconditionally before tebako#930 made it opt-in). The
+# wrapper bridges the entry to a host twin instead.
+entry_delivery: exec
 # mount_root_override omitted ⇒ false (the closed default): bun is one
 # self-contained binary with no home tree to relocate, so the image
 # grants no override — a granted no-op knob would violate spec 00 §9
