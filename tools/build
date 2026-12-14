@@ -218,7 +218,10 @@ mkdir -p "$WORK" "$OUT"
 step "fetch + sha256-verify $IMPLEMENTATION $VERSION ($TRIPLET)"
 ARCHIVE="$WORK/$IMPLEMENTATION-$VERSION$EXT"
 if [ ! -f "$ARCHIVE" ]; then
-  curl -sL --fail -o "$ARCHIVE" "$URL"
+  # The ONE fetch helper: a fresh release's CDN 403/404 is propagation
+  # (read-after-write), retried against a ~10-minute budget — the
+  # sha256_check below stays the fail-closed anchor on the body.
+  "$FEEDSTOCK/tools/fetch_release_asset" "$URL" "$ARCHIVE"
 fi
 sha256_check "$SHA256" "$ARCHIVE"
 
@@ -227,7 +230,10 @@ sha256_check "$SHA256" "$ARCHIVE"
 # Unfetchable is a warning, never a failure — the recipe pin stays the
 # anchor; a fetchable list that LACKS the pin is a named error.
 SHASUMS="$WORK/SHASUMS256.txt"
-if curl -sL --fail -o "$SHASUMS" "${URL%/*}/SHASUMS256.txt"; then
+# The probe rides the helper too (a fresh bun release's sums file 403/404s
+# while the CDN catches up); any terminal failure keeps the tolerant
+# fallback — the recipe pin stays the sole anchor, named in the warning.
+if "$FEEDSTOCK/tools/fetch_release_asset" "${URL%/*}/SHASUMS256.txt" "$SHASUMS"; then
   grep -F "$SHA256  $(basename "$URL")" "$SHASUMS" >/dev/null || {
     echo "::error::the recipe pin for $(basename "$URL") is absent from upstream's SHASUMS256.txt"; exit 1; }
   echo "two-anchor: the pin rides upstream's SHASUMS256.txt"
