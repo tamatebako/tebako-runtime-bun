@@ -4,7 +4,8 @@
 # SHASUMS256.txt asset, and a MINOR-line pin (bun rolls weekly on 1.x;
 # the factory tracks one minor at a time — the monitor never crosses
 # it). Daily: tools/monitor rewrites Tebakofile's flavor sources when
-# a newer 1.4.x ships; this workflow turns the dirty tree into a PR.
+# a newer release on the pinned minor line ships; this workflow turns
+# the dirty tree into a PR.
 # Canary/prerelease tags are skipped; never merges (the bump PR rides
 # the lint gate and merges like every other PR).
 name: release-monitor
