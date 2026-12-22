@@ -12,9 +12,9 @@ summary: "Bun (oven-sh prebuilt distributions) — tebako bun RUNTIME pairs (wra
 flavors:
   official:
     implementation: "bun"
-    language_version: "1.4"          # the bun language line (major.minor; bun rolls weekly on 1.x — exact pins only, never `latest`)
-    abi_line: "1.4"                  # the runtime's own line today; bun speaks NAPI with its own support matrix — the native-addon ABI grammar is pinned by the factory dogfood and documented in the README
-    interpreter_api_version: "1.4"   # layout.yaml's required declared line
+    language_version: "1.5"          # the bun language line (major.minor; bun rolls weekly on 1.x — exact pins only, never `latest`)
+    abi_line: "1.5"                  # the runtime's own line today; bun speaks NAPI with its own support matrix — the native-addon ABI grammar is pinned by the factory dogfood and documented in the README
+    interpreter_api_version: "1.5"   # layout.yaml's required declared line
     # The simplest spawn surface in the ecosystem: bun is ONE
     # self-contained binary. `bunx` is the package-runner alias (bun x);
     # the image declares it as a second entrypoint — the alias mechanism
@@ -22,47 +22,48 @@ flavors:
     # supports, decided at build, never a new mechanism.
     entrypoints: [bun, bunx]
     upstream:
-      # Bun 1.4.2 (oven-sh/bun GitHub releases) — one binary source per
+      # Bun 1.5.0 (oven-sh/bun GitHub releases) — one binary source per
       # platform (repack: no compilation). platform is the spec 03
       # triplet; the zips nest under one dir (strip_components: 1).
-      # Digests verified against the release's SHASUMS256.txt 2026-09-26
-      # (the two linux-musl rows 2026-10-07 — issue #2's legs, landed as
-      # declared recipe rows, never discovered at run time; the
-      # aarch64-windows-ucrt row 2026-10-21). The x64 musl
-      # row is the BASELINE build like its gnu sibling. Upstream's musl
-      # binary is musl-DYNAMIC (DT_NEEDED libc.musl + libstdc++.so.6), so
-      # the musl legs' smokes ride the alpine container (build-payload.yml).
-      # Upstream signs the macOS/windows binaries (Oven); staging
-      # verifies and records the verdict in the manifest's provenance.
-      version: "1.4.5"
+      # Digests verified by direct download + hash of every asset and
+      # cross-checked against the release's SHASUMS256.txt 2026-12-22
+      # (the two linux-musl rows — issue #2's legs — are declared recipe
+      # rows, never discovered at run time; the aarch64-windows-ucrt row
+      # likewise). The x64 musl row is the BASELINE build like its gnu
+      # sibling. Upstream's musl binary is musl-DYNAMIC (DT_NEEDED
+      # libc.musl + libstdc++.so.6), so the musl legs' smokes ride the
+      # alpine container (build-payload.yml). Upstream signs the
+      # macOS/windows binaries (Oven); staging verifies and records the
+      # verdict in the manifest's provenance.
+      version: "1.5.0"
       sources:
         - platform: "aarch64-macos"
-          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
-          sha256: "b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10"
+          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-aarch64.zip"
+          sha256: "f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67"
           strip_components: 1
         - platform: "x86_64-macos"
-          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64-baseline.zip"
-          sha256: "fb0121739a7e80e7511b6bfe4d2116422b48ba18a013acadef0c425348e95891"
+          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-x64-baseline.zip"
+          sha256: "4a680c67c2534ead464546ef32f541a74de6559790ff9876e029e937d0dfc4ec"
           strip_components: 1
         - platform: "x86_64-linux-gnu"
-          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline.zip"
-          sha256: "dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463"
+          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline.zip"
+          sha256: "95e57eecbe15d4570b0353bad0e9eee33656c8a4e533aee867781adbe2da701d"
           strip_components: 1
         - platform: "aarch64-linux-gnu"
-          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip"
-          sha256: "18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84"
+          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64.zip"
+          sha256: "24f0230bcb70747cf48920197a22ba4e057d67636381a3a764b6a77f7062f159"
           strip_components: 1
         - platform: "x86_64-linux-musl"
-          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip"
-          sha256: "96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6"
+          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl-baseline.zip"
+          sha256: "a68553da0160d45be95d8eca6d4a34320877edf6e5b81286d69080cd956bfa74"
           strip_components: 1
         - platform: "aarch64-linux-musl"
-          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-musl.zip"
-          sha256: "d655765d3a0c0fdf707e27c7aa1a4f2c84f1bbc1f759db7e6e3d3c5be414396c"
+          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64-musl.zip"
+          sha256: "b5f0ded586b0df8b01e6ed6747c7e34fe3deed2f3e2a5600c5c43172b2af2d43"
           strip_components: 1
         - platform: "x86_64-windows-ucrt"
-          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
-          sha256: "3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b"
+          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64-baseline.zip"
+          sha256: "b6f2774ac46a886adfc51882b1246fb2bc7ea54eda23de045877c09c65990238"
           strip_components: 1
         # aarch64-windows-ucrt (upstream native since v1.3.10; the tebako
         # product ships tebako-runtime-launcher for windows-ucrt-arm64 since
@@ -72,8 +73,8 @@ flavors:
         # Payloads needing `bun:ffi` exclude this triplet in any case — ffi
         # is disabled on the target upstream (oven-sh/bun#28055).
         - platform: "aarch64-windows-ucrt"
-          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-aarch64.zip"
-          sha256: "41f57d49c3c6811888d9633c569e40b4eb1f7e92b5e5336e3abd3af03187d77a"
+          url: "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-aarch64.zip"
+          sha256: "57487677cf4310a3770b6eab8758611cb267a40b50df5f13eefd0bcdff2e42c5"
           strip_components: 1
 
 build:

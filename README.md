@@ -11,7 +11,7 @@ transpiles TS/TSX in-process, so a payload's entry is its `.ts` file
 directly, with no press-compile step.
 
 - **kind:** runtime (`engine: bun`, `implementation: bun`)
-- **upstream:** Bun 1.4.2 (oven-sh/bun), repacked — no compilation. The
+- **upstream:** Bun 1.5.0 (oven-sh/bun), repacked — no compilation. The
   x64 legs ship the **baseline** builds (no AVX requirement) for
   universal reach. The linux-musl legs (issue #2) repack upstream's musl
   builds (`bun-linux-x64-musl-baseline`, `bun-linux-aarch64-musl`)
@@ -45,7 +45,7 @@ artifact names (the registry mirror, the release gem) accepts both
 spellings.
 
 Consumers' app payloads declare
-`runtime_requirement: {engine: bun, constraint: ">= 1.4"}` on their
+`runtime_requirement: {engine: bun, constraint: ">= 1.5"}` on their
 entrypoints; the dispatcher resolves the newest compatible cached
 runtime (or downloads + verifies it from this repo's release index).
 Payloads with native addons pin the ABI line per the support matrix —
